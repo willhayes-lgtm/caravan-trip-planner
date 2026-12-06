@@ -1,8 +1,17 @@
 .planner-icon{width:20px;height:20px;flex:none;vertical-align:middle;display:inline-block;pointer-events:none;color:inherit}
-html body .planner-icon-control{display:inline-flex!important;align-items:center!important;justify-content:center;gap:7px;text-decoration:none!important}
-html body .ux-nav-link.planner-icon-control,html body .ux-account-footer .planner-icon-control{display:flex!important;justify-content:flex-start!important}
+html body .planner-icon-control{align-items:center!important;justify-content:center;gap:7px;text-decoration:none!important}
+html body .ux-nav .planner-icon-control,html body .ux-account-footer .planner-icon-control{display:flex!important;justify-content:flex-start!important}
 html body .planner-icon-control::before,html body .planner-icon-control::after{content:none!important;display:none!important}
 html body .planner-icon-only{min-width:44px;min-height:44px;padding:0!important;justify-content:center!important}
 html body .ux-brand-icon.planner-icon-only{min-width:0;min-height:0}
 .ux-brand-icon .planner-icon{width:30px;height:30px}
 .planner-icon-control:focus-visible{outline:2px solid #168b94;outline-offset:3px}
+
+/* planner icon regression fix */
+html body .ux-nav .planner-icon-control{display:flex!important;justify-content:flex-start!important;text-align:left!important;gap:10px!important}
+html body .ux-nav .planner-icon{width:20px;height:20px}
+html body button.planner-icon-control:not(.ux-menu-toggle):not(.ux-backdrop):not([hidden]){align-items:center}
+html body .planner-icon-control[hidden]{display:none!important}
+html body .ux-backdrop:not([hidden]){padding:0!important}
+@media(min-width:901px){html body .ux-menu-toggle{display:none!important}}
+@media(max-width:900px){html body>header>.ux-menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto!important;order:0!important;margin:0!important}html body>header>div:first-of-type{flex:1 1 auto!important;min-width:0!important;order:1!important}html body>header{justify-content:flex-start!important}}
