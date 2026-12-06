@@ -1,0 +1,14 @@
+/* Shared navy visual language for the compact mobile payload progress. */
+@media(max-width:900px){
+.compact-payload-float:not([hidden]){background:#123f52!important;border:1px solid #123f52!important;border-radius:0 0 12px 12px!important;box-shadow:none!important;color:#fff!important;--tone:#65d5b4;}
+.compact-payload-float[data-level=amber]{--tone:#ffc46b;}
+.compact-payload-float[data-level=red]{--tone:#ff8585;}
+.compact-payload-float[data-level=neutral]{--tone:#d5e8ed;}
+.compact-payload-float .compact-payload-line{color:#fff!important;gap:12px;}
+.compact-payload-float .compact-payload-line small{color:#d5e8ed!important;}
+.compact-payload-float .compact-payload-line strong{color:var(--tone)!important;}
+.compact-payload-float .compact-payload-used{color:#fff!important;white-space:normal;line-height:1.35;}
+.compact-payload-float .compact-payload-used small{display:block;color:#d5e8ed!important;}
+.compact-payload-float .compact-payload-track{background:rgba(255,255,255,.18)!important;height:7px;}
+.compact-payload-float .compact-payload-track div{background:var(--tone)!important;}
+}
