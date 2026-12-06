@@ -1,0 +1,10 @@
+/* White caravan specification cards, on all viewport sizes. */
+#phaseProfile #phaseProfileForm .ux-profile-group,
+#phaseProfile #phaseProfileForm .ux-profile-group-head,
+#phaseProfile #phaseProfileForm .ux-profile-fields,
+#phaseProfile #phaseProfileForm .cpa-section-actions {
+  background: #fff !important;
+}
+#phaseProfile #phaseProfileForm .cpa-toggle:not(:hover) {
+  background: transparent !important;
+}
