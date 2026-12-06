@@ -1,0 +1,26 @@
+/* Scoped trip toolbar. Grid keeps the existing dashboard controller in charge of its button. */
+#tripsPage{--trip-control-height:44px}
+#tripsPage>.trip-toolbar-v3{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;margin-bottom:8px!important;position:relative}
+#tripsPage>.trip-toolbar-v3>h2{flex:1 1 auto!important;margin:0!important}
+#tripsPage .trip-toolbar-actions{display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;flex:0 0 auto!important}
+#tripsPage .trip-toolbar-actions>button,#tripsPage .ux-page-pinbar #uxPinCurrent{min-height:44px!important;height:44px!important;box-sizing:border-box!important;margin:0!important;white-space:nowrap!important}
+#tripsPage .trip-filter-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important}
+#tripsPage .trip-filter-count:empty{display:none}
+#tripsPage .trip-toolbar-filter>summary{display:none!important}
+#tripsPage .trip-toolbar-filter:not([open]){display:none!important}
+#tripsPage .trip-toolbar-filter[open]{margin:8px 0!important;padding:12px!important}
+/* On desktop the original pin bar is a sibling; place it in the same grid row. */
+@media(min-width:901px){
+#tripsPage:has(>.trip-toolbar-v3){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center}
+#tripsPage[hidden]{display:none!important}
+#tripsPage:has(>.trip-toolbar-v3)>*{grid-column:1/-1;min-width:0}
+#tripsPage>.trip-toolbar-v3{grid-column:1!important;grid-row:auto;margin:0!important}
+#tripsPage>.trip-toolbar-v3+.ux-page-pinbar{grid-column:2!important;margin:0!important;padding:0!important;align-self:center}
+#tripsPage>.trip-toolbar-v3:has(+.ux-page-pinbar){grid-column:1!important}
+}
+@media(max-width:900px){
+#tripsPage>.trip-toolbar-v3>h2{flex:1 0 100%!important}
+#tripsPage>.trip-toolbar-v3>.trip-toolbar-actions{flex:1 1 0!important;min-width:0!important}
+#tripsPage .trip-toolbar-actions>button{flex:1 1 0!important;min-width:0!important;padding:8px!important;font-size:13px!important}
+#tripsPage>.trip-toolbar-v3>.ux-page-pinbar{order:3!important}
+}
