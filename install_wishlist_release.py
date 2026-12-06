@@ -1,0 +1,15 @@
+from pathlib import Path
+import re, subprocess, sys
+p=Path('public/index.html')
+for f in ['trip-spacing.css','wishlist-order.css','wishlist-order.js']:
+    if not (p.parent/f).is_file(): raise SystemExit('Missing public/'+f)
+subprocess.run(['node','--check','public/wishlist-order.js'],check=True)
+s=p.read_text(encoding='utf-8')
+if not re.search('</head>',s,re.I) or not re.search('</body>',s,re.I): raise SystemExit('Missing HTML closing tags')
+for f in ['trip-spacing.css','wishlist-order.css']:
+    s=re.sub(r'<link\b[^>]*href=["\']/?'+re.escape(f)+r'(?:\?[^"\']*)?["\'][^>]*>\s*','',s,flags=re.I)
+    s=re.sub('</head>',f'<link rel="stylesheet" href="/{f}?v=20261206-2">\n</head>',s,count=1,flags=re.I)
+s=re.sub(r'<script\b[^>]*src=["\']/?wishlist-order\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script>\s*','',s,flags=re.I)
+s=re.sub('</body>','<script src="/wishlist-order.js?v=20261206-2"></script>\n</body>',s,count=1,flags=re.I)
+p.write_text(s,encoding='utf-8')
+print('Trip spacing and wishlist release installed')

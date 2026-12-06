@@ -1,0 +1,18 @@
+/* Mobile My Trips only: equal action widths and independent tap targets. */
+@media (max-width:900px){
+#tripsPage > .trip-toolbar-v3 > .trip-toolbar-actions{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px!important;
+ gap:8px!important;column-gap:8px!important;align-items:center!important;
+ width:100%!important;min-width:0!important;box-sizing:border-box!important;
+}
+#tripsPage > .trip-toolbar-v3 > .trip-toolbar-actions > button{
+ width:100%!important;min-width:0!important;max-width:none!important;height:44px!important;min-height:44px!important;
+ margin:0!important;padding:0 6px!important;justify-content:center!important;box-sizing:border-box!important;
+}
+#tripsPage > .trip-toolbar-v3 > .trip-toolbar-actions > .ux-page-pinbar{
+ width:48px!important;min-width:48px!important;margin:0!important;padding:0!important;position:static!important;
+}
+#tripsPage > .trip-toolbar-v3 > .trip-toolbar-actions > .ux-page-pinbar[hidden]{display:none!important}
+#tripsPage > .trip-toolbar-v3 > .trip-toolbar-actions:has(>.ux-page-pinbar[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#tripsPage > .trip-toolbar-v3 > .trip-toolbar-actions #uxPinCurrent{width:48px!important;height:44px!important;margin:0!important}
+}
