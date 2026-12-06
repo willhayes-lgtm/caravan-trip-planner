@@ -1,0 +1,11 @@
+#tripsPage .trip-filters{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;align-items:end!important;gap:12px!important;padding:14px!important}
+#tripsPage .status-filter{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important;border:0!important;padding:0!important;margin:0!important;min-width:0}
+#tripsPage .status-filter legend{font-weight:650;margin-bottom:8px;padding:0}
+#tripsPage .status-filter label{display:flex!important;align-items:center;justify-content:center;gap:6px!important;min-height:44px;box-sizing:border-box;padding:8px!important;margin:0!important;border:1px solid #cbdfe1;border-radius:10px;background:#fff;font-size:13px;white-space:nowrap;cursor:pointer}
+#tripsPage .status-filter label:has(input:checked){background:#e2f1ef;border-color:#8fc8c2;color:#126c69}
+#tripsPage .status-filter input{appearance:auto!important;width:16px!important;height:16px!important;margin:0!important;accent-color:#16858d;flex:none}
+#tripsPage .trip-filters>label{display:grid!important;gap:8px;margin:0!important;font-weight:650;min-width:0}
+#tripsPage #sortTrips,#tripsPage #clearFilters{min-height:44px!important;box-sizing:border-box;border-radius:10px!important;margin:0!important;font-size:14px!important}
+#tripsPage #sortTrips{width:100%;padding:8px;background:#fff}
+#wishlistPage .wish-filter{justify-content:flex-end}
+@media(max-width:900px){#tripsPage .trip-filters{grid-template-columns:minmax(0,1fr) auto}#tripsPage .status-filter{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
