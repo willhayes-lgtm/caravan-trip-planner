@@ -21,6 +21,7 @@ function draw(){if(!loaded)return;const its=items(),done=checked(),percent=its.l
  const previous=Number(progress.dataset.percent||0),count=its.filter(x=>done.has(x.id)).length;
  if(!progress.querySelector('.phase-progress>span'))progress.innerHTML='<div class="phase-progress-label"><span class="mcf-count"></span><span class="mcf-percent">0%</span></div><div class="phase-progress"><span></span></div>';
  progress.querySelector('.mcf-count').textContent=`${count} of ${its.length} completed`;
+ let remainingLabel=progress.querySelector('.smart-remaining');if(!remainingLabel){remainingLabel=document.createElement('div');remainingLabel.className='smart-remaining';progress.append(remainingLabel)}remainingLabel.textContent=count===its.length&&its.length?'All tasks completed':`${its.length-count} tasks remaining`;
  const bar=progress.querySelector('.phase-progress>span'),label=progress.querySelector('.mcf-percent');
  const start=priorKey===key?previous:percent,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(progress._frame)cancelAnimationFrame(progress._frame);
