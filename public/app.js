@@ -72,34 +72,26 @@ function render(){
  }).sort((a,b)=>order==='costAsc'?tripTotal(a)-tripTotal(b):order==='costDesc'?tripTotal(b)-tripTotal(a):a.start_date.localeCompare(b.start_date));
  $('#filterCount').textContent=`Showing ${visible.length} of ${trips.length} trips`;
  $('#trips').innerHTML=visible.map(t=>{
+  /* trip cards v2 */
   const activities=String(t.activities||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  const past=t.end_date<today, balance=Math.max(0,Number(t.cost||0)-Number(t.paid||0));
-  const mileage=t.mileage==null||t.mileage===''?null:Number(t.mileage);
-  const stops=stopsFor(t),hasCosts=Number(t.cost)>0||Number(t.paid)>0;
-  const refs=stops.filter(s=>s.reference).length||(t.booking_ref?String(t.booking_ref).split(/\r?\n/).filter(Boolean).length:0);
-  const paymentHighlight=!past&&balance>0&&t.due_date?`<div class="compact-due">💳 Next payment: <strong>${date(t.due_date)}</strong></div>`:'';
-  const summaryBits=[`${date(t.start_date)} – ${date(t.end_date)}`,`${days(t.start_date,t.end_date)} nights`,stops.length?`${stops.length} stops`:null].filter(Boolean).join(' · ');
-  return `<article class="trip compact-trip">${photo(t)}<div class="trip-body">
-    <div class="top"><div><h3>${safe(t.title)}</h3><div class="meta">${summaryBits}</div></div><span class="pill ${safe(t.status)}">${safe(t.status)}</span></div>
-    ${past?(Number(t.rating)>0?`<div class="compact-highlight">⭐ Your rating: <strong>${Number(t.rating)}/10</strong></div>`:''):`<div class="trip-countdown" data-trip-id="${safe(t.id)}">${daysToGo(t)}</div>`}
-    ${t.checkin_time||t.checkout_time?`<div class="trip-time-schedule" aria-label="Campsite arrival and departure times">${t.checkin_time?`<div class="trip-time-slot"><span class="trip-time-icon" aria-hidden="true">↘</span><div><small>Check-in · ${date(t.start_date)}</small><strong>${safe(t.checkin_time)}</strong></div></div>`:''}${t.checkout_time?`<div class="trip-time-slot"><span class="trip-time-icon" aria-hidden="true">↗</span><div><small>Check-out · ${date(t.end_date)}</small><strong>${safe(t.checkout_time)}</strong></div></div>`:''}</div>`:''}
-    <div class="glance-finance" aria-label="Trip costs"><div><small>Total cost</small><strong>${hasCosts?money(t.cost):'—'}</strong></div><div><small>Paid</small><strong>${hasCosts?money(t.paid):'—'}</strong></div><div><small>Balance</small><strong>${hasCosts?money(balance):'—'}</strong></div></div>
-    <div class="glance-essentials"><div><span>⛺ Awning</span><strong>${safe(t.awning||'Not decided')}</strong></div><div><span>🚙 Towing</span><strong>${mileage===null?'Not entered':`${(mileage*2).toLocaleString('en-GB')} mi return`}</strong></div></div>
-    ${paymentHighlight}
-    <details class="compact-details"><summary>View trip details <span class="compact-chevron" aria-hidden="true">⌄</span></summary>
-      <div class="compact-details-body">
-        <div class="compact-facts" ${mileage===null&&Number(t.diesel)<=0&&Number(t.leave_days)<=0?'hidden':''}>
-          ${mileage!==null?`<div><small>One-way mileage</small><strong>${mileage.toLocaleString('en-GB')} mi</strong></div>`:''}
-          ${Number(t.diesel)>0?`<div><small>Diesel estimate</small><strong>${money(t.diesel)}</strong></div>`:''}
-          ${Number(t.leave_days)>0?`<div><small>Annual leave</small><strong>${leaveLabel(Number(t.leave_days))}</strong></div>`:''}
-        </div>
-        ${stops.length?stopTimeline(t):''}
-        ${bookingCard(t)}
-        ${activities.length?`<details class="ideas"><summary>🌿 Things to do <span>${activities.length} ideas</span></summary><div class="ideas-content"><ul>${activities.map(a=>`<li>${safe(a)}</li>`).join('')}</ul></div></details>`:''}
-        ${t.notes?`<details class="trip-extra"><summary>📝 Additional notes</summary><div class="trip-extra-content">${safe(t.notes)}</div></details>`:''}
-        <div class="actions compact-actions"><button class="secondary" data-edit="${safe(t.id)}">✎ Edit trip</button><details class="compact-more"><summary>••• More</summary><div><button class="secondary" data-delete="${safe(t.id)}">Delete trip</button></div></details></div>
-      </div>
-    </details>
+  const past=t.status==='completed'||t.end_date<today, cancelled=t.status==='cancelled';
+  const cost=Number(t.cost||0),paid=Number(t.paid||0),balance=Math.max(0,cost-paid),hasCosts=cost>0||paid>0;
+  const mileage=t.mileage==null||t.mileage===''?null:Number(t.mileage),stops=stopsFor(t);
+  const pct=cost>0?Math.max(0,Math.min(100,paid/cost*100)):0;
+  const shortDate=s=>s?new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}):'—';
+  const ico=(name)=>{const paths={moon:'<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/>',route:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h9a4 4 0 0 1 0 8H8a2 2 0 0 0 0 4h9"/>',tent:'<path d="m3 20 9-16 9 16ZM8 20l4-7 4 7"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',fuel:'<path d="M4 21V4h10v17M2 21h14M4 11h10m0 3h3v4a2 2 0 0 0 4 0V9l-4-4"/>',edit:'<path d="m4 16-1 5 5-1L20 8l-4-4ZM14 6l4 4"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};return `<svg class="tc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||''}</svg>`};
+  const fact=(icon,value)=>`<span class="tc-fact">${ico(icon)}${value}</span>`;
+  const times=t.checkin_time||t.checkout_time?`<div class="tc-times">${t.checkin_time?`<div><small>Check-in · ${shortDate(t.start_date)}</small><strong>${safe(t.checkin_time)}</strong></div>`:''}${t.checkout_time?`<div><small>Check-out · ${shortDate(t.end_date)}</small><strong>${safe(t.checkout_time)}</strong></div>`:''}</div>`:'';
+  const booking=bookingCard(t);
+  return `<article class="trip tc-v2">${photo(t)}<div class="trip-body tc-body">
+  <div class="tc-title"><div><h3>${safe(t.title)}</h3><div class="meta">${date(t.start_date)} – ${date(t.end_date)}</div></div><span class="pill ${safe(t.status)}">${safe(t.status)}</span></div>
+  <div class="tc-facts">${fact('moon',days(t.start_date,t.end_date)+' nights')}${stops.length?fact('route',stops.length+' stops'):''}${!past&&!cancelled?fact('calendar',`<span class="trip-countdown" data-trip-id="${safe(t.id)}">${daysToGo(t)}</span>`):''}</div>
+  ${!past&&!cancelled&&!stops.length?times:''}
+  <div class="tc-finance"><div><small>Booking cost</small><strong>${hasCosts?money(cost):'Not entered'}</strong></div><div><small>${hasCosts&&balance===0?'Payment status':'Outstanding'}</small><strong>${hasCosts?(balance===0?'Fully paid':money(balance)):'—'}</strong></div>${!past&&hasCosts&&balance>0?`<div class="tc-paytrack"><div style="width:${pct}%"></div></div><small class="tc-paid">${money(paid)} paid · ${Math.round(pct)}%</small>`:''}</div>
+  ${!past&&!cancelled&&balance>0&&t.due_date?`<div class="tc-due">${ico('calendar')} <strong>${t.due_date<today?'Overdue payment':'Next payment'}</strong><span>${date(t.due_date)}</span></div>`:''}
+  <div class="tc-facts">${t.awning?fact('tent',safe(t.awning)):''}${mileage!==null?fact('route',`${mileage*2} mi return`):''}${!past&&Number(t.diesel)>0?fact('fuel',money(t.diesel)+' diesel'):''}${!past&&Number(t.leave_days)>0?fact('calendar',leaveLabel(Number(t.leave_days))+' leave'):''}${past&&Number(t.rating)>0?`<span>Rating ${Number(t.rating)}/10</span>`:''}</div>
+  <div class="tc-sections">${stops.length?stopTimeline(t).replace('🗺️ View itinerary','Itinerary'):''}${booking?`<details class="tc-section"><summary>${past?'Booking history':'Bookings & payments'}</summary>${booking}</details>`:''}${activities.length?`<details class="tc-section"><summary>Things to do <span>${activities.length} ideas</span></summary><ul>${activities.map(a=>`<li>${safe(a)}</li>`).join('')}</ul></details>`:''}${t.notes?`<details class="tc-section"><summary>Notes</summary><div class="tc-notes">${safe(t.notes)}</div></details>`:''}${past&&(times||Number(t.diesel)>0||Number(t.leave_days)>0)?`<details class="tc-section"><summary>Travel history</summary>${times}${Number(t.diesel)>0?`<p>Diesel estimate: ${money(t.diesel)}</p>`:''}${Number(t.leave_days)>0?`<p>Annual leave: ${leaveLabel(Number(t.leave_days))}</p>`:''}</details>`:''}</div>
+  <div class="tc-actions"><button class="secondary" data-edit="${safe(t.id)}">${ico('edit')} Edit trip</button><details class="tc-more"><summary aria-label="More trip actions">${ico('more')} More</summary><button class="secondary" data-delete="${safe(t.id)}">Delete trip</button></details></div>
   </div></article>`;
  }).join('')||'<p>No trips match your filters. Adjust the filters or add a trip.</p>';
  // Replace broken external photos with a non-broken placeholder.
