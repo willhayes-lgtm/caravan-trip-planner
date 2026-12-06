@@ -1,0 +1,10 @@
+body>header{background:linear-gradient(90deg,#123e50 0%,#155363eb 48%,#15536380 100%),var(--planner-header-photo,none) center 55%/cover!important}
+body>header>.planner-brand{display:flex;align-items:center;gap:14px;min-width:0}
+body>header .planner-brand h1{display:flex;align-items:center;gap:10px;margin:0!important;font-size:clamp(24px,2.5vw,32px);line-height:1.2;letter-spacing:-.5px;color:white}
+.planner-brand h1 svg{width:32px;height:32px;flex:none}
+.planner-household{border-left:1px solid #ffffff70;padding-left:14px;color:#e0eff0;font-size:15px;overflow-wrap:anywhere}
+.planner-household[hidden]{display:none!important}
+#plannerHouseholdForm{display:grid;gap:10px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid #d5e6e7}
+#plannerHouseholdForm label{display:grid;gap:6px}#plannerHouseholdForm input{width:100%;box-sizing:border-box}
+@media(min-width:901px){body>header{box-sizing:border-box;min-height:110px!important;padding:22px max(24px,calc((100vw - 1420px)/2))!important;align-items:center!important}body>header>.planner-brand{flex-wrap:wrap}}
+@media(max-width:900px){body>header{background:#123e50!important}body>header>.planner-brand{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header .planner-brand h1{font-size:clamp(14px,4vw,19px)!important;white-space:normal!important;overflow:visible!important;gap:5px} .planner-brand h1 svg{width:20px;height:20px}.planner-household{border:0;padding:0;font-size:11px;line-height:1.2}body.ux-scrolled .planner-household{display:none!important}}
