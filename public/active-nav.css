@@ -1,0 +1,21 @@
+/* Shared active navigation treatment, desktop and mobile. */
+.ux-nav :is(.nav-button.active,a.active,a[aria-current="page"],button[aria-current="page"]) {
+  position: relative;
+  background: #dff1ef !important;
+  color: #126773 !important;
+  font-weight: 750 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.ux-nav :is(.nav-button.active,a.active,a[aria-current="page"],button[aria-current="page"])::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 8px !important;
+  bottom: 8px !important;
+  width: 4px !important;
+  height: auto !important;
+  background: #16858d !important;
+  border-radius: 0 !important;
+  pointer-events: none;
+}
