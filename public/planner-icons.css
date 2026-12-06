@@ -1,5 +1,5 @@
 .planner-icon{width:20px;height:20px;flex:none;vertical-align:middle;display:inline-block;pointer-events:none;color:inherit}
-html body .planner-icon-control{align-items:center!important;justify-content:center;gap:7px;text-decoration:none!important}
+html body .planner-icon-control{align-items:center!important;gap:7px;text-decoration:none!important}
 html body .ux-nav .planner-icon-control,html body .ux-account-footer .planner-icon-control{display:flex!important;justify-content:flex-start!important}
 html body .planner-icon-control::before,html body .planner-icon-control::after{content:none!important;display:none!important}
 html body .planner-icon-only{min-width:44px;min-height:44px;padding:0!important;justify-content:center!important}
@@ -15,3 +15,14 @@ html body .planner-icon-control[hidden]{display:none!important}
 html body .ux-backdrop:not([hidden]){padding:0!important}
 @media(min-width:901px){html body .ux-menu-toggle{display:none!important}}
 @media(max-width:900px){html body>header>.ux-menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto!important;order:0!important;margin:0!important}html body>header>div:first-of-type{flex:1 1 auto!important;min-width:0!important;order:1!important}html body>header{justify-content:flex-start!important}}
+
+/* independent sidebar v3 */
+html body .ux-sidebar .ux-nav :is(a,button,.nav-button),html body .ux-sidebar .ux-account-footer :is(a,button,summary){display:flex!important;justify-content:flex-start!important;align-items:center!important;text-align:left!important;gap:10px!important;box-sizing:border-box;width:100%;padding-inline:12px!important}
+html body .ux-sidebar .planner-icon{flex:0 0 20px;width:20px;height:20px}
+html body .ux-sidebar .ux-brand-icon .planner-icon{width:30px;height:30px}
+html body .ux-sidebar{box-sizing:border-box;overflow-y:auto!important;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;min-height:0!important;align-self:start}
+html body .ux-sidebar .ux-nav,html body .ux-sidebar .ux-account-footer{flex-shrink:0!important}
+@media(min-width:901px){html body .ux-sidebar{position:sticky!important;top:0!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important}html body .ux-menu-toggle,html body>header>.ux-menu-toggle{display:none!important}html body>header{justify-content:flex-start!important}html body>header>div:first-of-type{margin-inline:0!important;text-align:left!important}}
+@media(max-width:900px){html body.ux-menu-open{overflow:hidden!important;overscroll-behavior:none}html body .ux-sidebar{position:fixed!important;top:0!important;bottom:auto!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;touch-action:pan-y;overflow-y:auto!important}html body.ux-menu-open .ux-sidebar{transform:translateX(0)!important}html body>header{justify-content:flex-start!important}html body>header>.ux-menu-toggle{order:0!important;margin:0!important}html body>header>div:first-of-type{order:1!important;min-width:0!important;text-align:left!important}}
+html body .ux-backdrop:not(.unused){padding:0!important}
+html body:not(.ux-menu-open) .ux-backdrop{display:none!important}
