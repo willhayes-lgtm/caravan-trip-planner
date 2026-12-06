@@ -1,0 +1,5 @@
+(()=>{'use strict';
+function init(){const list=document.getElementById('wishlistItems');if(!list)return;
+function update(){for(const row of list.querySelectorAll(':scope > .list-card')){const actions=row.querySelector(':scope > .actions');if(!actions)continue;const link=[...row.querySelectorAll(':scope > p > a')].find(a=>a.textContent.trim()==='Campsite website');if(!link)continue;const wrapper=link.parentElement;link.classList.add('wish-website-icon');link.setAttribute('aria-label','Campsite website (opens in new tab)');link.title='Campsite website';link.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>';actions.insertBefore(link,actions.firstChild);if(!wrapper.textContent.trim())wrapper.remove();}}
+new MutationObserver(update).observe(list,{childList:true,subtree:true});update();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
