@@ -18,14 +18,14 @@ function init(){
  function place(){
   if(mobile.matches){panel.append(add,form,actions,safety);manage.hidden=false;toolbar.hidden=true;}
   else{manage.open=false;manage.hidden=true;toolbar.hidden=false;toolbar.append(add,form,actions);progress.after(safety)}
-  const b=document.getElementById('uxPinCurrent');if(b&&mobile.matches)b.textContent=b.getAttribute('aria-pressed')==='true'?'✓ Dashboard':'+ Dashboard';
+
  }
  place();mobile.addEventListener('change',place);
  const short=()=>{if(!mobile.matches)return;tabs.querySelectorAll('[data-template]').forEach(b=>{const t=b.textContent.trim();if(!b.dataset.mcfOriginal)b.dataset.mcfOriginal=t;const s=b.dataset.mcfOriginal;b.setAttribute('aria-label',s);b.textContent=/departure.*hitch|safe hitch|^departure/i.test(s)?'Departure':/setup/i.test(s)?'Setup':/pack|leav/i.test(s)?'Pack down':s})};
  new MutationObserver(short).observe(tabs,{childList:true});short();
  // Existing navigation moves the dashboard button; put it back alongside heading.
- window.addEventListener('planner:navigate',()=>requestAnimationFrame(()=>{const b=page.querySelector('.ux-page-pinbar');if(b&&b.parentNode!==top)top.append(b);place()}));
- const pinButton=document.getElementById('uxPinCurrent');if(pinButton)new MutationObserver(()=>{if(!mobile.matches)return;const desired=pinButton.getAttribute('aria-pressed')==='true'?'✓ Dashboard':'+ Dashboard';if(pinButton.textContent!==desired)pinButton.textContent=desired}).observe(pinButton,{childList:true,attributes:true,attributeFilter:['aria-pressed']});
+ window.addEventListener('planner:navigate',()=>requestAnimationFrame(place));
+
  panel.addEventListener('click',e=>{if(e.target.closest('#phaseSafetyInfo,#phaseEdit,#phaseReset'))manage.open=false});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,0));else setTimeout(init,0);
