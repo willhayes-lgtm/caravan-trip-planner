@@ -64,11 +64,11 @@ function render(){
  $('#stats').innerHTML=`<div class="stat lifetime-stat"><span>🌙 Nights completed</span><strong>${completedNights}</strong><small>Lifetime total</small></div><div class="stat lifetime-stat"><span>✓ Trips completed</span><strong>${completed.length}</strong><small>Lifetime total</small></div><div class="stat"><span>Upcoming trips</span><strong>${active.filter(t=>t.end_date>=todayISO()).length}</strong></div><div class="stat"><span>Nights across all trips</span><strong>${active.reduce((n,t)=>n+days(t.start_date,t.end_date),0)}</strong></div><div class="stat"><span>Estimated total</span><strong>${money(total)}</strong></div><div class="stat"><span>Outstanding bookings</span><strong>${money(Math.max(0,sum('cost')-sum('paid')))}</strong></div>`;
  countdown();
  const selectedStatuses=new Set([...document.querySelectorAll('[name="tripStatusFilter"]:checked')].map(x=>x.value));
- const showPast=$('#showPastTrips').checked,order=$('#sortTrips').value,today=todayISO();
+ const order=$('#sortTrips').value,today=todayISO();
  const visible=trips.filter(t=>{
   const isPast=t.end_date<today;
-  // The past-trip toggle shows historical holidays independently of the upcoming status choices.
-  return isPast?showPast:selectedStatuses.has(t.status);
+  // Historical non-cancelled trips belong to the Completed filter.
+  return selectedStatuses.has(t.status==='cancelled'?'cancelled':isPast?'completed':t.status);
  }).sort((a,b)=>order==='costAsc'?tripTotal(a)-tripTotal(b):order==='costDesc'?tripTotal(b)-tripTotal(a):a.start_date.localeCompare(b.start_date));
  $('#filterCount').textContent=`Showing ${visible.length} of ${trips.length} trips`;
  $('#trips').innerHTML=visible.map(t=>{
@@ -214,9 +214,9 @@ function bookingCard(t){
  return `<section class="booking-summary"><div class="booking-summary-heading"><strong>Booking & payments</strong><span class="payment-status">${balance?money(balance)+' outstanding':'No balance recorded'}</span></div>${t.due_date?`<div class="payment-due"><span>Next payment deadline</span><strong>${date(t.due_date)}</strong></div>`:''}${refs.length?`<details class="booking-refs-details"><summary>Booking references (${refs.length})</summary><div class="reference-rows">${refs.map(r=>`<div><span>${safe(r.name)}</span><strong>${safe(r.ref)}</strong></div>`).join('')}</div></details>`:''}</section>`;
 }
 document.querySelectorAll('[name="tripStatusFilter"]').forEach(c=>c.onchange=render);
-$('#showPastTrips').onchange=render;
+
 $('#sortTrips').onchange=render;
-$('#clearFilters').onclick=()=>{document.querySelectorAll('[name="tripStatusFilter"]').forEach(c=>c.checked=['booked','planned'].includes(c.value));$('#showPastTrips').checked=false;$('#sortTrips').value='date';render()};
+$('#clearFilters').onclick=()=>{document.querySelectorAll('[name="tripStatusFilter"]').forEach(c=>c.checked=['booked','planned'].includes(c.value));$('#sortTrips').value='date';render()};
 async function towingApi(method='GET',body){const r=await fetch('/api/towing',{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const j=await r.json();if(!r.ok)throw Error(j.error||'Unable to load towing log');return j}
 async function loadTowing(){try{towing=await towingApi();renderTowing()}catch(e){$('#towingItems').innerHTML=`<p>${safe(e.message)}</p>`}}
 function renderTowing(){
