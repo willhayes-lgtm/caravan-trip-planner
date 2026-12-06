@@ -1,0 +1,9 @@
+#editor #ratingField.trip-rating-original{display:none!important}
+#editor .trip-rating-control[hidden],#editor .trip-rating-clear[hidden]{display:none!important}
+#editor .trip-rating-control{grid-column:1/-1;display:grid;gap:10px;padding:14px;border:1px solid #c7dfe0;border-radius:12px;background:#f2f8f8;color:#123f52;min-width:0}
+#editor .trip-rating-options{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+#editor .trip-rating-options button{min-width:0;width:100%;padding:0;min-height:44px;background:#e2eeee;color:#123f52;border:1px solid #c7dfe0;border-radius:8px;font-weight:700}
+#editor .trip-rating-options button[aria-pressed=true]{background:#16858d;color:white;border-color:#16858d}
+#editor .trip-rating-note{font-size:13px;color:#536d75}
+#editor .trip-rating-clear{justify-self:start;background:transparent;color:#126c69;padding:6px;text-decoration:underline}
+@media(max-width:600px){#editor .trip-rating-options{grid-template-columns:repeat(5,minmax(0,1fr))}}
