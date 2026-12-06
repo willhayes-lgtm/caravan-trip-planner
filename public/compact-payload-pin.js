@@ -20,7 +20,7 @@ function sync(){queued=false;
  const visible=mobile.matches&&hero&&root.getClientRects().length&&(!key||key==='payload')&&hero.getBoundingClientRect().bottom<=top;
  compact.hidden=!visible;if(!visible)return;
  compact.style.top=top+'px';compact.dataset.level=hero.dataset.level||'neutral';
- const value=$('.payload-remaining strong',hero)?.textContent||'—';const usage=$('.payload-usage-label',hero)?.textContent||'';
+ const value=$('.payload-remaining strong',hero)?.textContent||'—';const usage=($('.payload-usage-label',hero)?.textContent||'').replace(/(used)\s*(?=\d)/i,'$1 ');
  const nums=[...usage.matchAll(/[\d,.]+/g)].map(x=>Number(x[0].replace(/,/g,'')));
  const set=(el,v)=>{if(el.textContent!==v)el.textContent=v};set($('strong',compact),value);set($('.compact-payload-used',compact),usage);
  $('.compact-payload-track div',compact).style.width=(nums.length>=2&&nums[1]>0?Math.max(0,Math.min(100,100*nums[0]/nums[1])):0)+'%';
